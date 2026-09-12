@@ -1,0 +1,18 @@
+# 환경 변수 — 키·경로는 .env.example만 커밋한다
+.env
+radar_implement/.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
