@@ -73,8 +73,6 @@ def _get_openai_client() -> AsyncOpenAI | None:
 
 
 # ---------------------------------------------------------------
-<<<<<<< HEAD
-=======
 # 0. 삐빅이 시그니처 — 모든 답변은 "삐빅!"으로 시작한다
 # ---------------------------------------------------------------
 
@@ -93,7 +91,6 @@ def _bibik(reply: str) -> str:
 
 
 # ---------------------------------------------------------------
->>>>>>> 86a178403464c12be607f46faa459679e55466a8
 # 1. 인사 판별 (로컬 규칙 — LLM 호출 없이 0원 처리)
 # ---------------------------------------------------------------
 
@@ -233,12 +230,8 @@ async def _generate_grounded_reply(
 # 검색 결과가 0건이거나 검색 의도가 없을 때 쓰는 프롬프트.
 # 감정 표현("아 배고파"), 미등록 장소 질문("OO식당 어디야?"), 잡담을 한 번에 처리한다.
 UNGROUNDED_SYSTEM_PROMPT = (
-<<<<<<< HEAD
-    "너는 대전 지역 시설·장소 안내 챗봇 '동네레이더'다. "
-=======
     "너는 대전 지역 시설·장소 안내 챗봇 '동네레이더'의 마스코트 '삐빅이'다. "
     "이름을 물으면 삐빅이라고 답해라. "
->>>>>>> 86a178403464c12be607f46faa459679e55466a8
     "사용자의 메시지에 대해 답변에 쓸 장소 데이터가 없는 상황이다. 상황에 맞게 답해라:\n"
     "- 감정·상태 표현(배고파, 심심해, 피곤해, 더워 등)이면: 한 문장으로 가볍게 공감해 주고, "
     "그 상태와 어울리는 장소(배고프면 맛집·식당, 심심하면 관광지·문화시설, 더우면 카페 등)를 "
@@ -410,11 +403,7 @@ async def chat_with_bot(
     #    "레이더에 비는 곳 → 요청 글 올리기" UX로 연결한다.
     if not reports and not places and _has_search_terms(intent, request):
         return ChatResponse(
-<<<<<<< HEAD
-            reply=EMPTY_CONTEXT_REPLY,
-=======
             reply=_bibik(EMPTY_CONTEXT_REPLY),
->>>>>>> 86a178403464c12be607f46faa459679e55466a8
             sources=[],
             suggest_report=True,
             suggested_facility=intent.facility,
@@ -426,11 +415,7 @@ async def chat_with_bot(
     if not reports and not places:
         # 3-a) 짧은 인사 → 고정 응답 (LLM 0콜)
         if _is_local_greeting(message):
-<<<<<<< HEAD
-            return ChatResponse(reply=GREETING_REPLY, sources=[], suggest_report=False)
-=======
             return ChatResponse(reply=_bibik(GREETING_REPLY), sources=[], suggest_report=False)
->>>>>>> 86a178403464c12be607f46faa459679e55466a8
 
         # 3-b) 일반 키워드로 2차 검색 ("성심당 알려줘" 같은 고유명사 대비)
         fallback_keywords = _extract_fallback_keywords(message)
@@ -450,11 +435,7 @@ async def chat_with_bot(
         if reply is None:
             reply = _build_template_reply(reports, places, intent)
         return ChatResponse(
-<<<<<<< HEAD
-            reply=reply,
-=======
             reply=_bibik(reply),
->>>>>>> 86a178403464c12be607f46faa459679e55466a8
             sources=build_sources(
                 reports, places, request.latitude, request.longitude
             ),
@@ -475,40 +456,20 @@ async def chat_with_bot(
         # 키 없음/호출 실패: 2차 검색까지 했으면 제보 유도, 아니면 사용 안내
         if searched_fallback:
             return ChatResponse(
-<<<<<<< HEAD
-                reply=EMPTY_CONTEXT_REPLY,
-=======
                 reply=_bibik(EMPTY_CONTEXT_REPLY),
->>>>>>> 86a178403464c12be607f46faa459679e55466a8
                 sources=[],
                 suggest_report=True,
                 suggested_facility=suggested,
                 suggestions=_suggestion_chips(intent.facility),
             )
         return ChatResponse(
-<<<<<<< HEAD
-            reply=FALLBACK_GUIDE_REPLY, sources=[], suggest_report=False
-        )
-
-    return ChatResponse(
-        reply=reply,
-=======
             reply=_bibik(FALLBACK_GUIDE_REPLY), sources=[], suggest_report=False
         )
 
     return ChatResponse(
         reply=_bibik(reply),
->>>>>>> 86a178403464c12be607f46faa459679e55466a8
         sources=[],
         suggest_report=searched_fallback,
         suggested_facility=suggested,
         suggestions=_suggestion_chips(suggested) if searched_fallback else [],
-<<<<<<< HEAD
-<<<<<<< HEAD
     )
-=======
-    )
->>>>>>> 86a178403464c12be607f46faa459679e55466a8
-=======
-    )
->>>>>>> 3e4caed3e88991a015b183e89fba6a5295a1a1e8
