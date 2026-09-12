@@ -52,9 +52,11 @@ if FRONTEND_DIR.exists():
 # Serve the main HTML at the root path.
 @app.get("/", include_in_schema=False)
 def serve_frontend():
-    index = FRONTEND_DIR / "index_v1.html"
-    if index.exists():
-        return FileResponse(str(index))
+    # 최종 UI(삐빅이 챗봇 화면)는 index_v9.html. 이전 버전은 /static/index_v1.html 로 접근 가능.
+    for name in ("index_v9.html", "index_v1.html"):
+        index = FRONTEND_DIR / name
+        if index.exists():
+            return FileResponse(str(index))
     raise HTTPException(status_code=404, detail="Not Found")
 
 # =========================================================
